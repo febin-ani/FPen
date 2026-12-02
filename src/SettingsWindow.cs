@@ -111,7 +111,8 @@ namespace FPen
             AddFeatureItem(listStack, "Interactive Laser Pointer", "Smooth glowing neon spotlight tracking cursor for live presentations.");
             AddFeatureItem(listStack, "Multi-Monitor Coverage", "Covers all connected displays seamlessly in a unified virtual coordinate space.");
             AddFeatureItem(listStack, "Instant Screen Snipping", "Drag region with dimensions counter, copied directly to Windows Clipboard.");
-            AddFeatureItem(listStack, "Zero Smart Control Conflicts", "Runs in-memory via signed Windows PowerShell runtime with zero blocks.");
+            AddFeatureItem(listStack, "Natural Stroke Smoothing", "2-pass Gaussian smoothing removes mouse jitter while preserving natural curves.");
+            AddFeatureItem(listStack, "Signed Native Executable", "Digitally signed standalone Windows WPF executable with PerMonitorV2 DPI support.");
 
             scroll.Content = listStack;
             Grid.SetRow(scroll, 1);
