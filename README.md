@@ -1,11 +1,12 @@
 # FPen — Screen Annotation & Presentation Tool
 
-**FPen** is a lightweight, hardware-accelerated Windows screen annotation tool built in native C# WPF by **Febin Ani**. Designed for teachers, presenters, tutorial creators, and developers who need smooth, instant on-screen drawing over any desktop app, browser, or presentation.
+**FPen** is a lightweight, standalone Windows desktop screen annotation tool built in native C# WPF by **Febin Ani**. Run `FPen.exe` directly to draw and annotate over any application, browser, or presentation.
 
 ---
 
 ## Highlights & Design
 
+- **Single Portable Executable (`FPen.exe`)**: Zero installation or runtime scripts required — just run `bin\FPen.exe`.
 - **Compact Obsidian Floating Toolbar (`66 × 297 px`)**: Dual-column dockable card (`#14141A`) that stays anchored in place and collapses cleanly into a compact top pill handle (`43 px` height).
 - **Crisp Box Selection Indicators**: High-contrast `#007AFF` solid box active states with custom vector iconography.
 - **Natural 2-Pass Gaussian Stroke Smoothing**: Eliminates mouse polling staircasing and rounds jerky corners into smooth, natural curves while anchoring endpoints.
@@ -37,21 +38,18 @@
 
 ---
 
-## Quick Start
+## Usage & Building from Source
 
-### Option 1: Zero-Block In-Memory Launch (Recommended on Smart App Control PCs)
-Double-click **`Launch FPen.vbs`** (silent, no console window) or run:
-```powershell
-powershell -STA -ExecutionPolicy Bypass -File .\run.ps1
-```
+### Run Directly
+Launch **`bin\FPen.exe`** directly — no external dependencies required beyond Windows 10/11 (.NET Framework 4.x built in).
 
-### Option 2: Compile & Sign `bin\FPen.exe` Locally
-Requires Windows (.NET Framework 4.x `csc.exe`, built into Windows 10/11) and Python 3:
+### Build & Sign Locally
+Requires Windows and Python 3:
 ```powershell
 python build.py
 ```
 `build.py` automatically:
-1. Compiles all sources in `src/` with `src/AssemblyInfo.cs`, `src/app.manifest`, and `assets/FPen.ico` into `bin/FPen.exe`.
+1. Compiles all C# sources in `src/` with `src/AssemblyInfo.cs`, `src/app.manifest`, and `assets/FPen.ico` into `bin/FPen.exe`.
 2. Signs `bin/FPen.exe` using `scripts/sign.ps1` (SHA-256 + RFC 3161 DigiCert timestamp).
 3. Generates `bin/FPen.exe.sha256`.
 
@@ -59,10 +57,8 @@ python build.py
 
 ## Code Signing & GitHub Releases
 
-- **Automated Releases**: `.github/workflows/release.yml` compiles, signs, packages (`FPen-win-x64.zip`), computes SHA-256 checksums, and publishes GitHub Releases automatically when pushing a tag (`v*`).
-- **CI Signing Secrets**:
-  - Set `CODESIGN_PFX_B64` (base64-encoded `.pfx`) and `CODESIGN_PFX_PASSWORD` in GitHub Repository Secrets to sign releases with a publicly trusted certificate.
-  - Note on **Windows 11 Smart App Control**: Local self-signed certificates verify author/integrity metadata, whereas Windows Smart App Control requires a certificate from a publicly trusted CA (such as [SignPath.io](https://signpath.io/) for open-source projects or [Microsoft Azure Trusted Signing](https://azure.microsoft.com/en-us/products/trusted-signing)).
+- **Automated Releases**: `.github/workflows/release.yml` builds, signs, and attaches `FPen.exe` and `FPen.exe.sha256` directly to GitHub Releases whenever a `v*` tag is pushed.
+- **CI Signing Secrets**: Configure `CODESIGN_PFX_B64` (base64-encoded `.pfx`) and `CODESIGN_PFX_PASSWORD` in GitHub Repository Secrets (or enroll with [SignPath.io](https://signpath.io/) / [Microsoft Azure Trusted Signing](https://azure.microsoft.com/en-us/products/trusted-signing)) for publicly trusted releases on external machines.
 
 ---
 
@@ -72,6 +68,7 @@ python build.py
 FPen/
 ├── .github/workflows/release.yml   # CI/CD Windows build, sign & release workflow
 ├── assets/FPen.ico                 # Multi-resolution app icon (16/32/48/256 px)
+├── bin/FPen.exe                    # Signed standalone Windows executable
 ├── scripts/sign.ps1                # Authenticode SHA-256 signing & timestamp script
 ├── src/
 │   ├── AssemblyInfo.cs             # Publisher metadata & version info
@@ -85,9 +82,7 @@ FPen/
 │   ├── Program.cs                  # Single-instance entry point
 │   ├── SettingsWindow.cs           # Shortcuts & info modal
 │   └── TrayIconManager.cs          # System tray menu integration
-├── Launch FPen.vbs                 # Silent Windows launcher
-├── Launch FPen.bat                 # Batch launcher
-├── run.ps1                         # PowerShell in-memory launcher
+├── tests/test_ink.ps1              # Automated ink & surface verification test
 ├── build.py                        # Build, sign & checksum script
 └── LICENSE                         # MIT License
 ```
