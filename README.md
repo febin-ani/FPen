@@ -1,21 +1,26 @@
 # FPen — Screen Annotation & Presentation Tool
 
-**FPen** is a lightweight, standalone Windows desktop screen annotation and presentation utility created by **Febin Ani**. Draw, highlight, stamp step numbers, type notes, and sketch freely directly over any desktop window, browser, IDE, or presentation — with a single portable executable (`FPen.exe`) and zero installation required.
+**FPen** is a lightweight Windows desktop screen annotation and presentation application created by **Febin Ani**. Draw, highlight, stamp step numbers, type notes, and sketch directly over any window, browser, IDE, or presentation.
 
 ---
 
-## Download
+## Download & Install
 
-Download the latest release directly from the **[GitHub Releases](https://github.com/febin-ani/FPen/releases/latest)** page or run [`FPen.exe`](FPen.exe) directly.
+Download the latest release from **[GitHub Releases](https://github.com/febin-ani/FPen/releases/latest)**:
 
-- **Platform**: Windows 10 / Windows 11 (x64)
-- **Requirements**: None (uses built-in Windows .NET Framework 4.x & WPF)
-- **Footprint**: Single portable `.exe` (~87 KB), Per-Monitor DPI v2 aware
+- **Installer (Recommended)**: [`FPen-Setup.exe`](FPen-Setup.exe) (~130 KB)
+  - Installs cleanly to `%LOCALAPPDATA%\Programs\FPen` (no admin prompt required)
+  - Includes option to **launch FPen automatically at Windows startup**
+  - Creates Desktop & Start Menu shortcuts and registers in **Windows Settings → Installed Apps** for one-click uninstall
+- **Portable Standalone**: [`FPen.exe`](FPen.exe) (~88 KB) — run directly without installing
+
+**Requirements**: Windows 10 / Windows 11 (x64) with built-in .NET Framework 4.x & WPF.
 
 ---
 
 ## Key Features
 
+- **Windows Startup Integration**: Enable auto-start during setup or toggle **Start with Windows** anytime from the system tray icon menu.
 - **Compact Obsidian Floating Toolbar (`66 × 297 px`)**: Sleek dual-column dockable toolbar that stays anchored in place and collapses cleanly into a compact top pill handle (`43 px` height).
 - **Natural 2-Pass Gaussian Ink Smoothing**: Filters high-frequency mouse jitter and gently rounds jerky corners into smooth, natural curves while anchoring endpoints.
 - **Click-Through Cursor Mode**: Instantly toggle between drawing on screen and interacting normally with applications underneath.
@@ -50,17 +55,21 @@ Download the latest release directly from the **[GitHub Releases](https://github
 
 ---
 
-## Quick Start
+## Silent Install / Uninstall Flags (`FPen-Setup.exe`)
 
-1. Download **`FPen.exe`** from **[Releases](https://github.com/febin-ani/FPen/releases/latest)**.
-2. Double-click **`FPen.exe`** to launch — the floating toolbar appears in the top-right corner and a tray icon appears in your Windows notification area.
-3. Drag the top grip bar to reposition the toolbar anywhere, or right-click the **FPen** system tray icon to exit.
+```powershell
+# Silent install with Windows startup enabled
+FPen-Setup.exe --silent --startup
+
+# Silent uninstall (removes startup key, shortcuts, and installed files)
+FPen-Setup.exe --uninstall --silent
+```
 
 ---
 
-## Publisher & Binary Details
+## Publisher & Binary Checksums (v1.2.0)
 
 - **Author / Publisher**: Febin Ani (`CN=Febin Ani, O=Febin Ani, E=feb.in1434@gmail.com`)
-- **Version**: `1.1.0.0`
 - **Signature**: SHA-256 Authenticode signed & RFC 3161 DigiCert timestamped
-- **SHA-256**: `411ed969f8b2c24c573932a4110e4345cd1f9267deab8e16a9f190e7fb789b0a`
+- **`FPen-Setup.exe` SHA-256**: `c4270201a62906916601908143929470163b04882cc366e6f2bcccfcff83cc67`
+- **`FPen.exe` SHA-256**: `8b53c8b38b347288553ff0e9f42f6759654b2eca2cbb4eeab25072a2e7169afa`
