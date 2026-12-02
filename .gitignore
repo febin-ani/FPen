@@ -1,0 +1,11 @@
+bin/
+*.pfx
+*.pvk
+*.cer
+*.key
+*.snk
+*.pdb
+__pycache__/
+.vs/
+.vscode/
+*.user
