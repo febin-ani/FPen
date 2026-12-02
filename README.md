@@ -1,33 +1,37 @@
 # FPen — Screen Annotation & Presentation Tool
 
-**FPen** is a lightweight Windows desktop screen annotation and presentation application created by **Febin Ani**. Draw, highlight, stamp step numbers, type floating notes, and sketch directly over any window, browser, IDE, or presentation.
+[![Release](https://img.shields.io/github/v/release/febin-ani/FPen?color=007AFF&label=Latest%20Release)](https://github.com/febin-ani/FPen/releases/latest)
+[![Platform](https://img.shields.io/badge/Platform-Windows%2010%20%2F%2011%20(x64)-blue)](https://github.com/febin-ani/FPen/releases/latest)
+[![Runtime](https://img.shields.io/badge/.NET%20Framework-4.x%20WPF-512BD4)](https://github.com/febin-ani/FPen)
+
+**FPen** is a lightweight, fast Windows desktop screen annotation and presentation utility built by **Febin Ani**. Draw smooth freehand ink, highlight key regions, place borderless floating text, stamp numbered tutorial steps, use a laser spotlight, switch between transparent desktop and Whiteboard/Blackboard modes, and capture DPI-accurate screenshots directly over any open application, browser, IDE, or slide deck.
 
 ---
 
 ## Download & Install (v1.3.0)
 
-Download the latest release from **[GitHub Releases](https://github.com/febin-ani/FPen/releases/latest)**:
+Get the latest binaries from **[GitHub Releases](https://github.com/febin-ani/FPen/releases/latest)**:
 
-- **Installer (Recommended)**: [`FPen-Setup.exe`](FPen-Setup.exe) (~132 KB)
-  - Installs cleanly to `%LOCALAPPDATA%\Programs\FPen` (no admin prompt required)
-  - Includes option to **launch FPen automatically at Windows startup**
+- **Windows Installer (Recommended)**: [`FPen-Setup.exe`](FPen-Setup.exe) (~132 KB)
+  - Installs cleanly per-user to `%LOCALAPPDATA%\Programs\FPen` (no admin UAC prompt required)
+  - Includes an option to **launch FPen automatically at Windows startup**
   - Creates Desktop & Start Menu shortcuts and registers in **Windows Settings → Installed Apps** for one-click uninstall
-- **Portable Standalone**: [`FPen.exe`](FPen.exe) (~90 KB) — run directly without installing
+- **Portable Standalone**: [`FPen.exe`](FPen.exe) (~90 KB) — run directly with zero installation
 
-**Requirements**: Windows 10 / Windows 11 (x64) with built-in .NET Framework 4.x & WPF.
+**System Requirements**: Windows 10 or Windows 11 (x64) with built-in .NET Framework 4.x & WPF.
 
 ---
 
 ## Key Features
 
-- **Borderless Floating Text Tool**: Clean, transparent typography (`Segoe UI`) with subtle contrast shadow — zero box borders, background fills, or placeholder clutter. Click anywhere to type immediately, drag to reposition, or press `Enter`/`Esc` to finish.
+- **Borderless Floating Text Tool**: Clean, transparent typography (`Segoe UI`) with subtle contrast drop shadow — zero box borders, background fills, or placeholder clutter. Click anywhere to type immediately, drag to reposition, or press `Enter`/`Esc` to commit.
 - **Windows Startup Integration**: Enable auto-start during setup or toggle **Start with Windows** anytime from the system tray icon menu.
 - **Compact Obsidian Floating Toolbar (`66 × 297 px`)**: Sleek dual-column dockable toolbar that stays anchored in place and collapses cleanly into a compact top pill handle (`43 px` height).
-- **Natural 2-Pass Gaussian Ink Smoothing**: Filters high-frequency mouse jitter and gently rounds jerky corners into smooth, natural curves while anchoring endpoints.
-- **Click-Through Cursor Mode**: Instantly toggle between drawing on screen and interacting normally with applications underneath.
+- **Natural 2-Pass Gaussian Ink Smoothing**: Filters high-frequency mouse jitter and gently rounds jerky corners into smooth, natural curves while anchoring start/end points.
+- **Click-Through Cursor Mode**: Instantly switch between annotating the screen and interacting normally with applications underneath (`WS_EX_TRANSPARENT`).
 - **Complete Ink & Shape Eraser**: Erase both freehand strokes and vector shapes/text annotations on touch, with full multi-level Undo & Redo.
-- **Multi-Monitor Virtual Overlay**: Spans seamlessly across all connected monitors with Per-Monitor v2 DPI scaling.
-- **Crisp Box Selection UI**: High-contrast `#007AFF` solid box active states with vector iconography and a 14-color palette + 4 stroke thickness presets.
+- **Multi-Monitor Virtual Overlay**: Covers all connected monitors seamlessly with Per-Monitor v2 DPI awareness.
+- **Crisp Box Selection UI**: High-contrast `#007AFF` solid box active states with custom vector icons, a 14-color palette, and 4 stroke thickness presets.
 
 ---
 
@@ -56,7 +60,7 @@ Download the latest release from **[GitHub Releases](https://github.com/febin-an
 
 ---
 
-## Silent Install / Uninstall Flags (`FPen-Setup.exe`)
+## Silent Install / Uninstall (`FPen-Setup.exe`)
 
 ```powershell
 # Silent install with Windows startup enabled
@@ -65,6 +69,14 @@ FPen-Setup.exe --silent --startup
 # Silent uninstall (removes startup key, shortcuts, and installed files)
 FPen-Setup.exe --uninstall --silent
 ```
+
+---
+
+## Changelog
+
+- **v1.3.0** — Redesigned text tool with clean borderless transparent typography and contrast shadow; updated installer and portable builds.
+- **v1.2.0** — Added `FPen-Setup.exe` Windows installer with **Launch at Windows startup** option, Desktop/Start Menu shortcuts, Windows Installed Apps uninstaller, and tray **Start with Windows** toggle.
+- **v1.1.0** — Initial signed standalone release with compact floating toolbar, 2-pass Gaussian smoothing, shape & ink eraser with Undo, multi-monitor overlay, and high-DPI snipping.
 
 ---
 
