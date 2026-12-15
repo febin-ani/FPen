@@ -13,7 +13,7 @@ namespace FPenShared;
 /// <summary>Shared version info and UI helpers compiled into both FPen.exe and FPen-Setup.exe.</summary>
 public static class AppInfo
 {
-	public const string Version = "1.3.1";
+	public const string Version = "1.3.2";
 
 	public const string Publisher = "Febin Ani";
 }
@@ -114,6 +114,68 @@ public static class Ui
 		template.Triggers.Add(hover);
 		cb.Template = template;
 		return cb;
+	}
+
+	/// <summary>Dark rounded tooltip that matches the toolbar, replacing the stock light Windows tooltip.</summary>
+	public static Style DarkToolTipStyle()
+	{
+		Style style = new Style(typeof(ToolTip));
+		ControlTemplate template = new ControlTemplate(typeof(ToolTip));
+		FrameworkElementFactory border = new FrameworkElementFactory(typeof(Border));
+		border.SetValue(Border.BackgroundProperty, new SolidColorBrush(Color.FromArgb(245, 30, 30, 38)));
+		border.SetValue(Border.BorderBrushProperty, new SolidColorBrush(Color.FromArgb(140, 90, 90, 110)));
+		border.SetValue(Border.BorderThicknessProperty, new Thickness(1));
+		border.SetValue(Border.CornerRadiusProperty, new CornerRadius(6));
+		border.SetValue(Border.PaddingProperty, new Thickness(9, 5, 9, 6));
+		FrameworkElementFactory content = new FrameworkElementFactory(typeof(ContentPresenter));
+		border.AppendChild(content);
+		template.VisualTree = border;
+		style.Setters.Add(new Setter(Control.TemplateProperty, template));
+		style.Setters.Add(new Setter(Control.ForegroundProperty, new SolidColorBrush(Color.FromRgb(236, 236, 242))));
+		style.Setters.Add(new Setter(Control.FontSizeProperty, 12.0));
+		style.Setters.Add(new Setter(ToolTip.HasDropShadowProperty, false));
+		return style;
+	}
+
+	/// <summary>Slim rounded dark scrollbar (thumb only, no arrow buttons) for the dark windows.</summary>
+	public static Style DarkScrollBarStyle()
+	{
+		const string xaml = @"
+<Style TargetType='ScrollBar' xmlns='http://schemas.microsoft.com/winfx/2006/xaml/presentation'>
+  <Setter Property='Width' Value='10'/>
+  <Setter Property='MinWidth' Value='10'/>
+  <Setter Property='Template'>
+    <Setter.Value>
+      <ControlTemplate TargetType='ScrollBar'>
+        <Border Background='Transparent' Padding='2'>
+          <Track Name='PART_Track' IsDirectionReversed='True'>
+            <Track.DecreaseRepeatButton>
+              <RepeatButton Command='ScrollBar.PageUpCommand' Focusable='False' Opacity='0'/>
+            </Track.DecreaseRepeatButton>
+            <Track.Thumb>
+              <Thumb>
+                <Thumb.Template>
+                  <ControlTemplate TargetType='Thumb'>
+                    <Border Name='Bd' CornerRadius='3' Background='#6EFFFFFF'/>
+                    <ControlTemplate.Triggers>
+                      <Trigger Property='IsMouseOver' Value='True'>
+                        <Setter TargetName='Bd' Property='Background' Value='#AAFFFFFF'/>
+                      </Trigger>
+                    </ControlTemplate.Triggers>
+                  </ControlTemplate>
+                </Thumb.Template>
+              </Thumb>
+            </Track.Thumb>
+            <Track.IncreaseRepeatButton>
+              <RepeatButton Command='ScrollBar.PageDownCommand' Focusable='False' Opacity='0'/>
+            </Track.IncreaseRepeatButton>
+          </Track>
+        </Border>
+      </ControlTemplate>
+    </Setter.Value>
+  </Setter>
+</Style>";
+		return (Style)System.Windows.Markup.XamlReader.Parse(xaml);
 	}
 
 	private static ImageSource _logoCache;

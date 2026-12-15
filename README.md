@@ -23,6 +23,12 @@ Runs on Windows 10 / 11. If Windows shows *"Windows protected your PC"*, click *
 - **Click-through mode** to use the apps underneath without closing FPen
 - Small floating toolbar; remembers your colour, pen size and position; can start with Windows
 
+<p align="center">
+  <img src="assets/screenshots/toolbar.png" height="420" alt="FPen toolbar with the colour picker open">
+  &nbsp;&nbsp;
+  <img src="assets/screenshots/settings.png" height="420" alt="FPen settings and shortcuts window">
+</p>
+
 ## Shortcuts
 
 All shortcuts work anywhere and start with **`Ctrl + Alt`**.
@@ -41,9 +47,9 @@ All shortcuts work anywhere and start with **`Ctrl + Alt`**.
 | `X` | Laser pointer | `1`–`8` | Quick colours |
 | `F` | Fading ink | | |
 
-## What's new in v1.3.1
+## What's new in v1.3.2
 
-New logo, save-screenshot-to-file, more hotkeys, remembered settings, working notifications, and many UI and bug fixes. [Full release notes →](https://github.com/febin-ani/FPen/releases)
+Smoother pickers (a second click closes them), the shapes menu shows the current shape, dark tooltips and scrollbar, and text-tool fixes: no more dropped first letter, and Enter finishes a note. [All release notes →](https://github.com/febin-ani/FPen/releases)
 
 ---
 

@@ -778,7 +778,8 @@ public class DrawingSurfaceWindow : Window
 		{
 			isDraggingText = false;
 		};
-		tb.KeyDown += delegate(object s, System.Windows.Input.KeyEventArgs e)
+		// PreviewKeyDown: with AcceptsReturn the TextBox swallows Enter before KeyDown is raised.
+		tb.PreviewKeyDown += delegate(object s, System.Windows.Input.KeyEventArgs e)
 		{
 			if ((e.Key == Key.Return && (Keyboard.Modifiers & ModifierKeys.Shift) == 0) || e.Key == Key.Escape)
 			{
@@ -800,7 +801,11 @@ public class DrawingSurfaceWindow : Window
 			}
 		};
 		_shapesCanvas.Children.Add(tb);
-		base.Dispatcher.BeginInvoke(DispatcherPriority.Input, (Action)delegate
+		// Focus at once so a fast first keystroke isn't lost, and again after the mouse-down
+		// finishes (Normal runs before queued input) in case the click moved focus.
+		tb.UpdateLayout();
+		tb.Focus();
+		base.Dispatcher.BeginInvoke(DispatcherPriority.Normal, (Action)delegate
 		{
 			tb.Focus();
 		});

@@ -18,7 +18,7 @@ public class DrawingSettings
 
 	public DrawingSettings()
 	{
-		CurrentTool = ToolMode.Pen;
+		CurrentTool = ToolMode.Cursor;
 		CurrentBoard = BoardMode.Transparent;
 		CurrentColor = Color.FromRgb(byte.MaxValue, 45, 85);
 		StrokeThickness = 5.0;

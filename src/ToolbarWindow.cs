@@ -315,6 +315,10 @@ public class ToolbarWindow : Window
 		}
 		bool isActive = _settings.CurrentTool == ToolMode.Line || _settings.CurrentTool == ToolMode.Arrow || _settings.CurrentTool == ToolMode.Rectangle || _settings.CurrentTool == ToolMode.Ellipse;
 		_shapesLauncherButton.IsActive = isActive;
+		foreach (KeyValuePair<ToolMode, ToolbarButton> shapeButton in _shapeButtons)
+		{
+			shapeButton.Value.IsActive = shapeButton.Key == _settings.CurrentTool;
+		}
 		if (_settings.CurrentTool == ToolMode.Line)
 		{
 			_shapesLauncherButton.SetIconGeometry(IconGeometries.Line, "Line Tool Active (Ctrl+Alt+L)");
@@ -404,6 +408,7 @@ public class ToolbarWindow : Window
 	private void BuildPopups()
 	{
 		_colorPopup = new Popup();
+		_colorPopup.AllowsTransparency = true;
 		_colorPopup.Placement = PlacementMode.Left;
 		_colorPopup.StaysOpen = false;
 		Border border = new Border();
@@ -412,6 +417,7 @@ public class ToolbarWindow : Window
 		border.BorderThickness = new Thickness(1.5);
 		border.CornerRadius = new CornerRadius(12.0);
 		border.Padding = new Thickness(8.0);
+		border.Margin = new Thickness(10.0);
 		border.Effect = new DropShadowEffect
 		{
 			BlurRadius = 18.0,
@@ -453,6 +459,7 @@ public class ToolbarWindow : Window
 		border.Child = uniformGrid;
 		_colorPopup.Child = border;
 		_sizePopup = new Popup();
+		_sizePopup.AllowsTransparency = true;
 		_sizePopup.Placement = PlacementMode.Left;
 		_sizePopup.StaysOpen = false;
 		Border border3 = new Border();
@@ -461,6 +468,7 @@ public class ToolbarWindow : Window
 		border3.BorderThickness = new Thickness(1.5);
 		border3.CornerRadius = new CornerRadius(12.0);
 		border3.Padding = new Thickness(6.0);
+		border3.Margin = new Thickness(10.0);
 		border3.Effect = new DropShadowEffect
 		{
 			BlurRadius = 18.0,
@@ -513,6 +521,7 @@ public class ToolbarWindow : Window
 		border3.Child = stackPanel;
 		_sizePopup.Child = border3;
 		_shapesPopup = new Popup();
+		_shapesPopup.AllowsTransparency = true;
 		_shapesPopup.Placement = PlacementMode.Left;
 		_shapesPopup.StaysOpen = false;
 		Border border4 = new Border();
@@ -521,6 +530,7 @@ public class ToolbarWindow : Window
 		border4.BorderThickness = new Thickness(1.5);
 		border4.CornerRadius = new CornerRadius(12.0);
 		border4.Padding = new Thickness(5.0);
+		border4.Margin = new Thickness(10.0);
 		border4.Effect = new DropShadowEffect
 		{
 			BlurRadius = 18.0,
@@ -548,6 +558,10 @@ public class ToolbarWindow : Window
 			SelectTool(ToolMode.Ellipse);
 			_shapesPopup.IsOpen = false;
 		}, Color.FromRgb(50, 173, 230), null, 32.0, 28.0, 14.0);
+		_shapeButtons[ToolMode.Line] = element;
+		_shapeButtons[ToolMode.Arrow] = element2;
+		_shapeButtons[ToolMode.Rectangle] = element3;
+		_shapeButtons[ToolMode.Ellipse] = element4;
 		stackPanel3.Children.Add(element);
 		stackPanel3.Children.Add(element2);
 		stackPanel3.Children.Add(element3);
@@ -555,6 +569,8 @@ public class ToolbarWindow : Window
 		border4.Child = stackPanel3;
 		_shapesPopup.Child = border4;
 	}
+
+	private readonly Dictionary<ToolMode, ToolbarButton> _shapeButtons = new Dictionary<ToolMode, ToolbarButton>();
 
 	private readonly List<Button> _swatchButtons = new List<Button>();
 
@@ -609,29 +625,56 @@ public class ToolbarWindow : Window
 
 	private void ToggleColorPopup(UIElement placementTarget)
 	{
-		_sizePopup.IsOpen = false;
-		_shapesPopup.IsOpen = false;
-		_colorPopup.Placement = PopupSide();
-		_colorPopup.PlacementTarget = placementTarget;
-		_colorPopup.IsOpen = !_colorPopup.IsOpen;
+		TogglePopup(_colorPopup, placementTarget);
 	}
 
 	private void ToggleSizePopup(UIElement placementTarget)
 	{
-		_colorPopup.IsOpen = false;
-		_shapesPopup.IsOpen = false;
-		_sizePopup.Placement = PopupSide();
-		_sizePopup.PlacementTarget = placementTarget;
-		_sizePopup.IsOpen = !_sizePopup.IsOpen;
+		TogglePopup(_sizePopup, placementTarget);
 	}
 
 	private void ToggleShapesPopup()
 	{
-		_colorPopup.IsOpen = false;
-		_sizePopup.IsOpen = false;
-		_shapesPopup.Placement = PopupSide();
-		_shapesPopup.PlacementTarget = _shapesLauncherButton;
-		_shapesPopup.IsOpen = !_shapesPopup.IsOpen;
+		TogglePopup(_shapesPopup, _shapesLauncherButton);
+	}
+
+	private readonly Dictionary<Popup, DateTime> _popupClosedAt = new Dictionary<Popup, DateTime>();
+
+	/// <summary>Opens one picker and closes the others; a second click on its button closes it.</summary>
+	private void TogglePopup(Popup popup, UIElement placementTarget)
+	{
+		foreach (Popup other in new Popup[3] { _colorPopup, _sizePopup, _shapesPopup })
+		{
+			if (!_popupClosedAt.ContainsKey(other))
+			{
+				Popup tracked = other;
+				_popupClosedAt[tracked] = DateTime.MinValue;
+				// The popup closes itself on mouse-down, before the button's click arrives.
+				System.ComponentModel.DependencyPropertyDescriptor.FromProperty(Popup.IsOpenProperty, typeof(Popup)).AddValueChanged(tracked, delegate
+				{
+					if (!tracked.IsOpen)
+					{
+						_popupClosedAt[tracked] = DateTime.UtcNow;
+					}
+				});
+			}
+			if (other != popup)
+			{
+				other.IsOpen = false;
+			}
+		}
+		if (popup.IsOpen)
+		{
+			popup.IsOpen = false;
+			return;
+		}
+		if ((DateTime.UtcNow - _popupClosedAt[popup]).TotalMilliseconds < 400.0)
+		{
+			return;
+		}
+		popup.Placement = PopupSide();
+		popup.PlacementTarget = placementTarget;
+		popup.IsOpen = true;
 	}
 
 	public void ShowToast(string message)

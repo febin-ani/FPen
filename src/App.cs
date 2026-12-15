@@ -56,6 +56,8 @@ public class App : Application
 	public void InitializeComponent()
 	{
 		base.ShutdownMode = ShutdownMode.OnExplicitShutdown;
+		base.Resources[typeof(System.Windows.Controls.ToolTip)] = FPenShared.Ui.DarkToolTipStyle();
+		base.Resources[typeof(System.Windows.Controls.Primitives.ScrollBar)] = FPenShared.Ui.DarkScrollBarStyle();
 	}
 
 	protected override void OnStartup(StartupEventArgs e)
