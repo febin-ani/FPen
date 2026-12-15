@@ -114,5 +114,5 @@ Output goes to `bin/` (`FPen.exe`, `FPen-Setup.exe` with the app embedded, and `
 
 - **Author / Publisher**: Febin Ani
 - **Signature**: SHA-256 Authenticode signed (`CN=Febin Ani`, self-signed) & RFC 3161 DigiCert timestamped
-- **`FPen-Setup.exe` SHA-256**: `699048b2b1b3383bb7869f2d0757866595defa6555b6ff4de426bc6842779e89`
-- **`FPen.exe` SHA-256**: `6fa29bcc44a0c49714fa95433fbe98e0859dd0866d890278892f33cb429e943b`
+- **`FPen-Setup.exe` SHA-256**: `6647df8677fa302f6ef80b771e87729d1079fb4faf9472ad48d070684d12c6a4`
+- **`FPen.exe` SHA-256**: `f832566e04b65e35300f21ff95a0d924ea5051d67c0aa2c6cd3e157d1c276563`
