@@ -1,8 +1,8 @@
 """Build FPen.exe and FPen-Setup.exe.
 
-Works on Windows (uses the in-box .NET Framework csc.exe) and on Linux/macOS
-(uses Roslyn from the .NET SDK against the .NET Framework 4.8 reference
-assemblies, downloaded from nuget.org on first run).
+Uses Roslyn from the .NET SDK against the .NET Framework 4.8 reference
+assemblies (downloaded from nuget.org on first run), on Windows, Linux or macOS.
+The output runs on the .NET Framework 4.x built into Windows 10/11.
 
     python build.py            # build both executables into bin/
     python build.py --no-sign  # skip Authenticode signing (Windows only)
@@ -38,19 +38,18 @@ REFS = [
 
 
 def find_compiler():
-    """Return (argv-prefix, reference-dir, is_windows_framework_csc)."""
-    if os.name == "nt":
-        fw = r"C:\Windows\Microsoft.NET\Framework64\v4.0.30319"
-        csc = os.path.join(fw, "csc.exe")
-        if os.path.exists(csc):
-            return [csc], fw, True
+    """Return (argv-prefix, reference-dir).
+
+    Always uses Roslyn from the .NET SDK: the in-box .NET Framework csc.exe only
+    supports C# 5, which is too old for this code base.
+    """
     dotnet = shutil.which("dotnet")
     if not dotnet:
-        sys.exit("ERROR: need the .NET SDK (dotnet) or Windows .NET Framework csc.exe")
+        sys.exit("ERROR: the .NET SDK (dotnet) is required: https://dotnet.microsoft.com/download")
     hits = sorted(glob.glob(os.path.join(os.path.dirname(os.path.realpath(dotnet)), "sdk", "*", "Roslyn", "bincore", "csc.dll")))
     if not hits:
         sys.exit("ERROR: Roslyn csc.dll not found in the .NET SDK")
-    return [dotnet, hits[-1]], ensure_refs(), False
+    return [dotnet, hits[-1]], ensure_refs()
 
 
 def ensure_refs():
@@ -70,7 +69,7 @@ def ensure_refs():
     return REF_DIR
 
 
-def compile_exe(compiler, ref_dir, framework_csc, out, src_dir, extra=()):
+def compile_exe(compiler, ref_dir, out, src_dir, extra=()):
     sources = sorted(glob.glob(os.path.join(src_dir, "*.cs")))
     sources += sorted(glob.glob(os.path.join(ROOT, "shared", "*.cs")))
     cmd = list(compiler) + [
@@ -84,15 +83,8 @@ def compile_exe(compiler, ref_dir, framework_csc, out, src_dir, extra=()):
         f"/win32manifest:{os.path.join(src_dir, 'app.manifest')}",
         f"/resource:{ICON},FPen.ico",
     ]
-    if framework_csc:
-        wpf = os.path.join(ref_dir, "WPF")
-        for r in REFS:
-            base = wpf if r in ("PresentationCore.dll", "PresentationFramework.dll", "WindowsBase.dll") else ref_dir
-            if r != "mscorlib.dll":
-                cmd.append(f"/r:{os.path.join(base, r)}")
-    else:
-        cmd += ["/nostdlib+", "/langversion:latest"]
-        cmd += [f"/r:{os.path.join(ref_dir, r)}" for r in REFS]
+    cmd += ["/nostdlib+", "/langversion:latest"]
+    cmd += [f"/r:{os.path.join(ref_dir, r)}" for r in REFS]
     cmd += list(extra) + sources
     res = subprocess.run(cmd, capture_output=True, text=True)
     output = (res.stdout + res.stderr).strip()
@@ -107,8 +99,13 @@ def sign(path):
     script = os.path.join(ROOT, "scripts", "sign.ps1")
     if os.name != "nt" or "--no-sign" in sys.argv or not os.path.exists(script):
         return
-    subprocess.run(["powershell", "-NoProfile", "-ExecutionPolicy", "Bypass", "-File", script,
-                    "-TargetPath", path], check=False)
+    # Windows PowerShell 5.1 must not inherit PowerShell 7's PSModulePath, or the Cert: drive
+    # fails to load ("A parameter cannot be found that matches parameter name 'CodeSigningCert'").
+    env = {k: v for k, v in os.environ.items() if k.upper() != "PSMODULEPATH"}
+    res = subprocess.run(["powershell", "-NoProfile", "-ExecutionPolicy", "Bypass", "-File", script,
+                          "-TargetPath", path], env=env)
+    if res.returncode != 0:
+        sys.exit(f"Signing {os.path.basename(path)} failed (use --no-sign to build unsigned).")
 
 
 def sha256(path):
@@ -121,14 +118,14 @@ def sha256(path):
 
 def main():
     os.makedirs(BIN, exist_ok=True)
-    compiler, ref_dir, framework_csc = find_compiler()
+    compiler, ref_dir = find_compiler()
 
     app = os.path.join(BIN, "FPen.exe")
-    compile_exe(compiler, ref_dir, framework_csc, app, os.path.join(ROOT, "src"))
+    compile_exe(compiler, ref_dir, app, os.path.join(ROOT, "src"))
     sign(app)  # sign before embedding so the installed copy is signed too
 
     setup = os.path.join(BIN, "FPen-Setup.exe")
-    compile_exe(compiler, ref_dir, framework_csc, setup, os.path.join(ROOT, "setup"),
+    compile_exe(compiler, ref_dir, setup, os.path.join(ROOT, "setup"),
                 extra=[f"/resource:{app},FPen.exe"])
     sign(setup)
 

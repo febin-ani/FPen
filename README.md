@@ -113,6 +113,6 @@ Output goes to `bin/` (`FPen.exe`, `FPen-Setup.exe` with the app embedded, and `
 ## Publisher & Binary Checksums (v1.3.1)
 
 - **Author / Publisher**: Febin Ani
-- **Signature**: the v1.3.1 binaries committed here were built with `build.py` outside Windows and are **not Authenticode-signed**. Builds produced by the GitHub Actions workflow are signed when the code-signing secrets are configured.
-- **`FPen-Setup.exe` SHA-256**: `22644f6cc092bb70b3ab5ab486abbac1aa6eeeb90ccabe6de80e00b40305d4dc`
-- **`FPen.exe` SHA-256**: `dee53d943bd0a7a41f6d1e958f12639bdf7530a0f7d2ad96b146ffc59423f4c6`
+- **Signature**: SHA-256 Authenticode signed (`CN=Febin Ani`, self-signed) & RFC 3161 DigiCert timestamped
+- **`FPen-Setup.exe` SHA-256**: `699048b2b1b3383bb7869f2d0757866595defa6555b6ff4de426bc6842779e89`
+- **`FPen.exe` SHA-256**: `6fa29bcc44a0c49714fa95433fbe98e0859dd0866d890278892f33cb429e943b`
